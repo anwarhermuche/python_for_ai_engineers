@@ -28,6 +28,7 @@ _Curso completo para formar a base técnica sólida necessária para construir s
 
 - [Objetivo](#-objetivo)
 - [Pré-requisitos](#-pré-requisitos)
+- [Instalando o Python do Zero](#-instalando-o-python-do-zero)
 - [Instalação](#-instalação)
 - [Estrutura do Projeto](#-estrutura-do-projeto)
 - [Módulos do Curso](#-módulos-do-curso)
@@ -63,6 +64,177 @@ Este curso forma a **base técnica sólida** necessária para construir sistemas
 - Cursor IDE (ou VS Code)
 - Git & GitHub
 - Conta na OpenAI (para o Módulo 8)
+
+---
+
+## 🐍 Instalando o Python do Zero
+
+Esta seção é para quem está num **computador zerado**, sem Python instalado. Escolha o seu sistema operacional abaixo. Ao final, valide a instalação com:
+
+```bash
+python --version
+# ou, em alguns sistemas:
+python3 --version
+```
+
+O resultado esperado é algo como `Python 3.13.x`.
+
+> 💡 **Dica:** Este curso usa **Python 3.13+**. Se a sua versão for inferior, siga o guia abaixo para atualizar.
+
+---
+
+### 🪟 Windows
+
+A forma mais simples é usar o **instalador oficial** do [python.org](https://www.python.org/downloads/windows/).
+
+1. Acesse **<https://www.python.org/downloads/windows/>** e baixe o instalador da versão **3.13.x** (64-bit, "Windows installer (64-bit)").
+2. Execute o arquivo `.exe` baixado.
+3. **MUITO IMPORTANTE:** na primeira tela, marque a caixa **"Add python.exe to PATH"** antes de continuar. Sem isso, o comando `python` não funcionará no terminal.
+4. Clique em **"Install Now"** e aguarde a instalação concluir.
+5. Abra o **PowerShell** (ou o Prompt de Comando) e valide:
+
+```powershell
+python --version
+pip --version
+```
+
+> O instalador já inclui o `pip` (gerenciador de pacotes) e o `py launcher`.
+> Alternativa: instalar via **Microsoft Store** (busque por "Python 3.13"), ideal para quem só quer rodar scripts rápidos.
+
+📖 Guia oficial: <https://docs.python.org/3.13/using/windows.html>
+
+---
+
+### 🍎 macOS
+
+No Mac há três caminhos. Recomendamos o **Homebrew** para a maioria das pessoas, ou o **pyenv** se você for trabalhar com várias versões do Python.
+
+#### Opção A — Homebrew (recomendado)
+
+1. Instale o [Homebrew](https://brew.sh) (caso ainda não tenha), colando no Terminal:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+2. Instale o Python:
+
+```bash
+brew install python@3.13
+```
+
+3. Valide:
+
+```bash
+python3 --version
+pip3 --version
+```
+
+#### Opção B — pyenv (para gerenciar múltiplas versões)
+
+```bash
+# Instale o pyenv via Homebrew
+brew install pyenv
+
+# Adicione ao seu shell (~/.zshrc)
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.zshrc
+echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zshrc
+echo 'eval "$(pyenv init -)"' >> ~/.zshrc
+
+# Reinicie o terminal e instale o Python 3.13
+pyenv install 3.13
+pyenv global 3.13
+python --version
+```
+
+#### Opção C — Instalador oficial
+
+Baixe o `.pkg` em **<https://www.python.org/downloads/macos/>** e siga o assistente. Bom para uso pontual; para desenvolvimento, prefira Homebrew ou pyenv.
+
+📖 Guia pyenv: <https://github.com/pyenv/pyenv>
+
+---
+
+### 🐧 Linux
+
+Muitas distribuições já vêm com Python, mas pode ser uma versão antiga. Para garantir a **3.13+**, use o gerenciador de pacotes da sua distro ou o **pyenv**.
+
+#### Opção A — Gerenciador de pacotes
+
+**Ubuntu / Debian:**
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+python3 --version
+```
+
+> Se o `apt` não oferecer o Python 3.13, adicione o PPA `deadsnakes`:
+> ```bash
+> sudo add-apt-repository ppa:deadsnakes/ppa
+> sudo apt update
+> sudo apt install python3.13 python3.13-venv
+> ```
+
+**Fedora / RHEL / CentOS:**
+
+```bash
+sudo dnf install python3 python3-pip
+python3 --version
+```
+
+#### Opção B — pyenv (recomendado para a 3.13+)
+
+```bash
+# 1. Instale as dependências de build (Ubuntu/Debian)
+sudo apt update && sudo apt install -y make build-essential libssl-dev zlib1g-dev \
+  libbz2-dev libreadline-dev libsqlite3-dev curl git libncursesw5-dev xz-utils \
+  tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+
+#    (Fedora: sudo dnf install make gcc patch zlib-devel bzip2 bzip2-devel \
+#     readline-devel sqlite sqlite-devel openssl-devel tk-devel libffi-devel \
+#     xz-devel libuuid-devel gdbm-libs libnsl2)
+
+# 2. Instale o pyenv
+curl -fsSL https://pyenv.run | bash
+
+# 3. Adicione ao seu shell (~/.bashrc)
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
+echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
+echo 'eval "$(pyenv init -)"' >> ~/.bashrc
+
+# 4. Reinicie o terminal e instale o Python 3.13
+pyenv install 3.13
+pyenv global 3.13
+python --version
+```
+
+📖 Guia oficial Linux: <https://docs.python.org/3/using/unix.html> · pyenv: <https://github.com/pyenv/pyenv>
+
+---
+
+### 📦 Instalando o Poetry
+
+Depois de ter o Python, instale o **Poetry** (gerenciador de dependências usado neste curso). Funciona igual nos três sistemas:
+
+```bash
+curl -sSL https://install.python-poetry.org | python3 -
+```
+
+No **Windows (PowerShell)**:
+
+```powershell
+(Invoke-WebRequest -Uri https://install.python-poetry.org -UseBasicParsing).Content | py -
+```
+
+Valide com:
+
+```bash
+poetry --version
+```
+
+> Se o comando não for encontrado, adicione o Poetry ao `PATH` conforme as instruções exibidas ao final da instalação.
+> 📖 Guia oficial: <https://python-poetry.org/docs/#installation>
 
 ---
 
